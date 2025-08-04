@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aminetextile - Vêtements pour femmes voilées</title>
+  <style>
+    /* Reset & basic styles */
+    * {
+      box-sizing: border-box;
+      margin: 0; padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+    }
+    body {
+      background: #fafafa;
+      line-height: 1.6;
+    }
+    header {
+      background: #f7eaea;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+    }
+    header h1 {
+      font-family: 'Georgia', serif;
+      color: #a76d7d;
+      font-weight: normal;
+    }
+    nav a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: #a76d7d;
+      font-weight: 600;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .featured-products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 5px rgb(0 0 0 / 0.1);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: box-shadow 0.3s;
+    }
+    .product-card:hover {
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
+    }
+    .product-card img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .product-card h3 {
+      margin-bottom: 0.5rem;
+      color: #7a4e57;
+      font-weight: 700;
+    }
+    .product-card p.price {
+      font-weight: bold;
+      color: #b34759;
+      margin-bottom: 1rem;
+    }
+    button {
+      background-color: #a76d7d;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 4px;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #8f5a66;
+    }
+    footer {
+      background: #f7eaea;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      color: #a76d7d;
+    }
+    /* Responsive */
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        margin-top: 0.5rem;
+      }
+      nav a {
+        margin-left: 0;
+        margin-right: 1rem;
+      }
+      main {
+        margin: 1rem;
+      }
+    }
+    /* Contact Form */
+    form {
+      max-width: 400px;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+    }
+    form label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #7a4e57;
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    form button {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Aminetextile</h1>
+  <nav>
+    <a href="#home" onclick="showSection('home')">Accueil</a>
+    <a href="#shop" onclick="showSection('shop')">Boutique</a>
+    <a href="#contact" onclick="showSection('contact')">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="section">
+    <h2>Bienvenue chez Aminetextile</h2>
+    <p>Découvrez nos vêtements élégants et modestes pour femmes voilées.</p>
+
+    <div class="featured-products" id="featured-products">
+      <!-- Products loaded by JS -->
+    </div>
+  </section>
+
+  <section id="shop" class="section" style="display:none;">
+    <h2>Boutique</h2>
+    <div class="featured-products" id="shop-products">
+      <!-- Shop products loaded by JS -->
+    </div>
+  </section>
+
+  <section id="contact" class="section" style="display:none;">
+    <h2>Contactez-nous</h2>
+    <form id="contact-form">
+      <label for="name">Nom</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <button type="submit">Envoyer</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 Aminetextile. Tous droits réservés.
+</footer>
+
+<script>
+  const products = [
+    {
+      id: 1,
+      name: "Abaya élégante noire",
+      price: "45 €",
+      img: "https://cdn.pixabay.com/photo/2017/10/27/20/58/fashion-2897730_1280.jpg"
+    },
+    {
+      id: 2,
+      name: "Tunique pastel",
+      price: "30 €",
+      img: "https://cdn.pixabay.com/photo/2016/03/27/19/32/people-1284417_1280.jpg"
+    },
+    {
+      id: 3,
+      name: "Foulard léger beige",
+      price: "12 €",
+      img: "https://cdn.pixabay.com/photo/2017/08/06/00/44/hijab-2586280_1280.jpg"
+    },
+    {
+      id: 4,
+      name: "Robe longue modeste",
+      price: "55 €",
+      img: "https://cdn.pixabay.com/photo/2016/05/05/10/06/woman-1373254_1280.jpg"
+    }
+  ];
+
+  function createProductCard(product) {
+    const card = document.createElement("div");
+    card.className = "product-card";
+
+    card.innerHTML = `
+      <img src="${product.img}" alt="${product.name}" />
+      <h3>${product.name}</h3>
+      <p class="price">${product.price}</p>
+      <button onclick="alert('Ajout au panier : ${product.name}')">Ajouter au panier</button>
+    `;
+    return card;
+  }
+
+  function loadProducts() {
+    const featuredContainer = document.getElementById("featured-products");
+    const shopContainer = document.getElementById("shop-products");
+    featuredContainer.innerHTML = "";
+    shopContainer.innerHTML = "";
+
+    products.forEach(p => {
+      const card1 = createProductCard(p);
+      const card2 = createProductCard(p);
+      featuredContainer.appendChild(card1);
+      shopContainer.appendChild(card2);
+    });
+  }
+
+  function showSection(sectionId) {
+    document.querySelectorAll(".section").forEach(section => {
+      section.style.display = "none";
+    });
+    document.getElementById(sectionId).style.display = "block";
+  }
+
+  document.getElementById("contact-form").addEventListener("submit", e => {
+    e.preventDefault();
+    alert("Merci pour votre message, nous vous répondrons rapidement !");
+    e.target.reset();
+  });
+
+  // Load products on page load
+  loadProducts();
+  showSection("home");
+</script>
+
+</body>
+</html>
